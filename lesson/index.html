@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- หน้าบทเรียน LearnKit (แผน .claude/plans/2026-09-23-learnkit-plan.html) ข้อมูลบทจาก src/lessons.js ตาม ?id=
+     ‼️ CSP เข้ม ไม่มีสคริปต์หรือสไตล์ในบรรทัด ไม่มีของจากโดเมนอื่น (ลิงก์ไปคลิปต้นฉบับเป็นลิงก์ธรรมดา) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<title>บทเรียน LearnKit</title>
+<meta name="learnkit-version" content="learnkit-v1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/learnkit.css">
+<script type="module" src="../src/lesson.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>LearnKit</a></header>
+<main class="page">
+  <article id="lesson">
+    <p class="topic" id="topic"></p>
+    <h1 id="title"></h1>
+    <p class="credit">จากคลิปของ <span id="teacher"></span>  <a id="clip" href="#" target="_blank" rel="noopener">ดูคลิปต้นฉบับ</a></p>
+    <section class="sheet" aria-label="ภาพบทเรียน">
+      <ol class="scene" id="scene"></ol>
+      <p class="say added" id="say" aria-live="polite" hidden></p>
+      <div class="ctl">
+        <button class="btn" id="prev" type="button">ก่อนหน้า</button>
+        <div class="dots" id="dots" role="group" aria-label="เลือกคำ"></div>
+        <button class="btn main" id="next" type="button">ต่อไป</button>
+        <button class="btn" id="play" type="button" aria-pressed="false">เล่นเอง</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+    <section class="notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">ต่างจากคลิปตรงไหน</h2>
+      <ul id="changes"></ul>
+      <p class="added-note">ตัวนับกับประโยคตัวอย่างไม่มีในคลิป เพิ่มไว้ช่วยจำ</p>
+    </section>
+  </article>
+  <section id="missing" hidden>
+    <h1>ไม่พบบทเรียนนี้</h1>
+    <p><a href="../">กลับไปหน้ารวมบทเรียน</a></p>
+  </section>
+</main>
+<footer class="foot">ภาพวาดใหม่ทั้งหมด เนื้อหาเป็นของครูเจ้าของคลิป  <a href="../">บทเรียนทั้งหมด</a></footer>
+</body>
+</html>
