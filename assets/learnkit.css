@@ -102,3 +102,21 @@ h1,h2{font-family:var(--hand); font-weight:400; line-height:1.35; margin:0}
   .btn{padding:8px 14px; font-size:15px}
 }
 @media (prefers-reduced-motion: reduce){ .row, .mark, .a-body, .card{transition:none} }
+
+/* แถบเว็บในเครือ: หน้าตาเดียวกับ FileKit FlowKit ทุกพิกเซล ตำแหน่งท้ายหน้าเหมือนกัน (พี่ปอนด์สั่ง 23/09/2026)
+   ‼️ เป็นส่วนเดียวของ LearnKit ที่ไม่ใช่สมุดจด แก้ที่นี่ต้องแก้ FileKit/index.html , FlowKit/home.css , FlowKit/draw/draw.css ด้วย */
+.network{background:linear-gradient(152deg,#1b2029,#12161d); border-top:3px solid #2b323d; padding:20px 16px 14px; margin-inline:-16px}
+.sites{list-style:none; margin:0 auto; padding:0; max-width:1160px; display:flex; flex-wrap:wrap; justify-content:center; gap:4px}
+.sites a{position:relative; display:inline-flex; align-items:baseline; gap:.28em; height:34px; padding:10px 16px; box-sizing:content-box;
+  color:rgba(255,255,255,.64); text-decoration:none; font:400 15px/34px "LK Sarabun","Leelawadee UI",Tahoma,sans-serif; letter-spacing:.01em; white-space:nowrap; border-radius:6px}
+.sites a span{font-weight:400} .sites a b{font-weight:700}
+.sites a.self,.sites a:hover,.sites a:focus-visible{color:#fff}
+.sites a:focus-visible{outline:2px solid #fff; outline-offset:2px}
+.sites a .ico{width:17px; height:17px; flex:none; align-self:center; display:block}
+.sites .ico-file{color:#8fa0ff} .sites .ico-flow{color:#b59dff} .sites .ico-learn{color:#ff8a7c}
+.sites a::after{content:attr(data-tip); position:absolute; left:50%; bottom:calc(100% + 7px); transform:translateX(-50%);
+  background:#14161c; color:#eef1ff; border:1px solid rgba(255,255,255,.15); border-radius:7px; padding:5px 10px;
+  font:400 12.5px/1.5 "LK Sarabun",sans-serif; white-space:nowrap; letter-spacing:0; box-shadow:0 10px 24px -10px rgba(0,0,0,.7);
+  opacity:0; visibility:hidden; transition:opacity .12s ease; pointer-events:none}
+.sites a:hover::after,.sites a:focus-visible::after{opacity:1; visibility:visible}
+@media (max-width:640px){ .sites a{padding-inline:12px} .sites a::after{display:none} }
