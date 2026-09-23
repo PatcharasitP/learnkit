@@ -27,7 +27,7 @@ a{color:var(--pen); text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--pen); outline-offset:3px; border-radius:6px}
 .top{max-width:860px; margin:0 auto; padding-block:18px 4px}
 .brand{display:inline-flex; align-items:center; gap:10px; font:400 22px/1 var(--hand); color:var(--ink); text-decoration:none}
-.brand-mark{width:30px; height:30px; background:url("icon.svg") center/contain no-repeat}
+.brand-mark{width:34px; height:34px; background:url("icon.svg") center/contain no-repeat}
 .page{max-width:860px; margin:0 auto; padding-block:8px 40px}
 h1,h2{font-family:var(--hand); font-weight:400; line-height:1.35; margin:0}
 .foot{max-width:860px; margin:0 auto; padding-block:18px 32px; color:var(--faint); font-size:14px; border-top:1px dashed var(--line)}
@@ -46,7 +46,8 @@ h1,h2{font-family:var(--hand); font-weight:400; line-height:1.35; margin:0}
 .card:nth-child(even){transform:rotate(1deg)}
 .card:hover,.card:focus-visible{transform:rotate(0) translateY(-2px)}
 .thumb{display:grid; gap:2px; padding-block:6px 10px; border-bottom:1px dashed var(--line); margin-bottom:6px}
-.t-row{display:grid; grid-template-columns:52px 1fr; align-items:center}
+.t-row{display:contents}   /* ทุกแถวใช้คอลัมน์ร่วมกัน คำยาวแค่ไหนรูปก็เริ่มแนวเดียวกัน (Everybody ทับรูป ภาพ l2-home.png) */
+.thumb{grid-template-columns:max-content 1fr; column-gap:10px; align-items:center}
 .t-word{font:400 14px/1 var(--hand); color:var(--mute)}
 .thumb .apples{height:26px; width:auto; justify-self:start}
 .c-title{font:400 19px/1.4 var(--hand)}
@@ -70,6 +71,8 @@ h1,h2{font-family:var(--hand); font-weight:400; line-height:1.35; margin:0}
 .a-body{fill:var(--apple-off); transition:fill .4s}
 .a-leaf{fill:var(--leaf-off)} .a-stem{fill:none; stroke:var(--stem); stroke-width:2.2; stroke-linecap:round}
 .apple.in .a-body{fill:var(--apple)} .apple.in .a-leaf{fill:var(--leaf)}
+/* คน: ตัวที่ถูกพูดถึงสีหมึก ตัวอื่นจาง */
+.p-body{fill:var(--line); transition:fill .4s} .person.in .p-body{fill:var(--mute)}
 .mark{fill:none; stroke:var(--pen); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .8s ease}
 .row.on .mark,.t-row .mark{stroke-dashoffset:0}   /* ภาพย่อบนหน้ารวม = ฉากสุดท้าย เส้นครบเสมอ */
 .say{text-align:center; margin:12px 0 0; font-size:18px; color:var(--mute)}
@@ -85,11 +88,11 @@ h1,h2{font-family:var(--hand); font-weight:400; line-height:1.35; margin:0}
 .dot::before{content:""; width:14px; height:14px; border-radius:50%; border:2px solid var(--pen); box-sizing:border-box}
 .dot.done::before{background:var(--pen)}
 .status{text-align:center; color:var(--faint); font-size:14px; margin:6px 0 0}
-.notes{margin-top:26px; color:var(--mute); font-size:15.5px}
-.notes h2{font-size:20px; color:var(--ink)}
-.notes ul{margin:8px 0; padding-left:20px}
-.notes b{color:var(--ink); font-weight:600}
-.added-note{color:var(--faint); font-size:14.5px}
+.examples{margin-top:22px; background:var(--sheet); border:1px solid var(--line); border-radius:10px; padding:0 18px}
+.examples summary{cursor:pointer; padding:12px 0; font:400 19px/1.4 var(--hand); color:var(--ink); list-style-position:inside}
+.examples summary::marker{color:var(--pen)}
+.examples ul{margin:0 0 14px; padding-left:20px; color:var(--mute); font-size:17px; line-height:1.9}
+.examples b{color:var(--pen); font-weight:600}
 
 /* มือถือ: คำอยู่เหนือแถวแอปเปิ้ล ตัวนับอยู่ข้างคำ ตัวหนังสือไม่ย่อ */
 @media (max-width:560px){
@@ -114,9 +117,6 @@ h1,h2{font-family:var(--hand); font-weight:400; line-height:1.35; margin:0}
 .sites a:focus-visible{outline:2px solid #fff; outline-offset:2px}
 .sites a .ico{width:17px; height:17px; flex:none; align-self:center; display:block}
 .sites .ico-file{color:#8fa0ff} .sites .ico-flow{color:#b59dff} .sites .ico-learn{color:#ff8a7c}
-.sites a::after{content:attr(data-tip); position:absolute; left:50%; bottom:calc(100% + 7px); transform:translateX(-50%);
-  background:#14161c; color:#eef1ff; border:1px solid rgba(255,255,255,.15); border-radius:7px; padding:5px 10px;
-  font:400 12.5px/1.5 "LK Sarabun",sans-serif; white-space:nowrap; letter-spacing:0; box-shadow:0 10px 24px -10px rgba(0,0,0,.7);
-  opacity:0; visibility:hidden; transition:opacity .12s ease; pointer-events:none}
-.sites a:hover::after,.sites a:focus-visible::after{opacity:1; visibility:visible}
-@media (max-width:640px){ .sites a{padding-inline:12px} .sites a::after{display:none} }
+.sites a span+b{margin-left:-.28em}   /* ชื่อติดกัน FileKit (พี่ปอนด์ 23/09/2026) ตัวบางกับตัวหนายังแยกน้ำหนัก */
+
+@media (max-width:640px){ .sites a{padding-inline:12px} }

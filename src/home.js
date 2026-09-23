@@ -16,7 +16,7 @@ for (const t of topics) {
     for (const r of L.rows) {
       const line = document.createElement("div"); line.className = "t-row on";
       const w = document.createElement("span"); w.className = "t-word"; w.lang = "en"; w.textContent = r.word;
-      line.append(w, rowSvg(r)); thumb.append(line);
+      line.append(w, rowSvg(r, L.object)); thumb.append(line);
     }
     const title = document.createElement("span"); title.className = "c-title"; title.textContent = L.title;
     const by = document.createElement("span"); by.className = "c-by"; by.textContent = `จากคลิปของ ${L.source.teacher}`;

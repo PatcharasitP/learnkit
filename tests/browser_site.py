@@ -13,8 +13,8 @@ SELFTEST = "--selftest" in sys.argv
 P, F = 0, []
 # ป้ายของเว็บเอง (ไม่ใช่เนื้อหาบทเรียน) ทุกตัวต้องอยู่ในรายการนี้ ข้อความใหม่บนหน้า = ต้องมาเพิ่มที่นี่อย่างรู้ตัว
 CHROME = {"LearnKit", "สมุดจดบทเรียน", "เห็นภาพ", "จดจากคลิปสอนสั้น ๆ ที่ชอบ ภาพเล่าเรื่อง ตัวหนังสือน้อย เนื้อหาตามคลิป ไว้เปิดทบทวนเมื่อไรก็ได้",
-          "บท", "จากคลิปของ", "ดูคลิปต้นฉบับ", "ก่อนหน้า", "ต่อไป", "เล่นเอง", "หยุด", "ต่างจากคลิปตรงไหน",
-          "ตัวนับกับประโยคตัวอย่างไม่มีในคลิป เพิ่มไว้ช่วยจำ", "ภาพวาดใหม่ทั้งหมด เนื้อหาเป็นของครูเจ้าของคลิป", "บทเรียนทั้งหมด",
+          "บท", "จากคลิปของ", "ดูคลิปต้นฉบับ", "ก่อนหน้า", "ต่อไป", "เล่นเอง", "หยุด", "ประโยคตัวอย่าง",
+          "ภาพวาดใหม่ทั้งหมด เนื้อหาเป็นของครูเจ้าของคลิป", "บทเรียนทั้งหมด",
           "ภาพวาดใหม่ทั้งหมด เนื้อหาเป็นของครูเจ้าของคลิปแต่ละบท", "File", "Flow", "Learn", "Kit",
           "ไม่พบบทเรียนนี้", "กลับไปหน้ารวมบทเรียน"}
 
@@ -49,11 +49,9 @@ GENERATED = re.compile(r"^\d+( / \d+)?$")
 def allowed_for(L):
     s = set(CHROME) | {L["title"], L["topic"], L["source"]["teacher"], f"จากคลิปของ {L['source']['teacher']}"}
     for r in L["rows"]:
-        s |= {r["word"], r["th"], r["count"]}
+        s |= {r["word"], r["th"], r.get("count", "")}
         i = r["example"].lower().find(r["word"].lower())
         s |= {r["example"][:i].strip(), r["example"][i:i + len(r["word"])], r["example"][i + len(r["word"]):].strip(), r["example"]}
-    for c in L["changes"]:
-        s |= {c["what"], f"ในคลิป {c['clip']}  ที่นี่ {c['ours']}"}
     return {x for x in s if x}
 
 
@@ -93,7 +91,7 @@ def main():
         print("\n━━ ④ หน้ารวม ━━")
         cards = pg.evaluate("() => [...document.querySelectorAll('.card')].map((a) => ({ id: a.dataset.id, href: a.getAttribute('href'), rows: a.querySelectorAll('.t-row').length, marks: a.querySelectorAll('.mark').length }))")
         ck(f"การ์ดครบ {len(lessons)} ใบ ตามข้อมูล", [c["id"] for c in cards] == [l["id"] for l in lessons], str(cards))
-        ck("ภาพย่อมีแถวและเครื่องหมายครบทุกบท", all(c["rows"] == len(l["rows"]) and c["marks"] == len(l["rows"]) for c, l in zip(cards, lessons)))
+        ck("ภาพย่อมีแถวและเครื่องหมายครบทุกบท", all(c["rows"] == len(l["rows"]) and c["marks"] == sum(len(r["pick"]) if r["mark"] == "rings" else 1 for r in l["rows"]) for c, l in zip(cards, lessons)))
         ck("ตัวเลขจำนวนบทตรงของจริง", pg.inner_text("#count") == str(len(lessons)))
         home_stray = [t for t in pg.evaluate(VISIBLE_TEXT) if t not in set().union(*[allowed_for(l) for l in lessons]) and not GENERATED.match(t)]
         ck("① หน้ารวมไม่มีข้อความที่ไม่มีที่มา", not home_stray, str(home_stray[:5]))
@@ -112,10 +110,16 @@ def main():
             ck(f"③ กดต่อไป {n} ครั้ง ขึ้นครบทุกแถว ปุ่มต่อไปกดไม่ได้", all(r["on"] for r in rows) and pg.is_disabled("#next"))
             ck("③ ประโยคตัวอย่างเปลี่ยนตามแถวปัจจุบัน", says == [r["example"] for r in L["rows"]], str(says))
             bad = [f"{r['word']}: {g}" for r, g in zip(L["rows"], rows)
-                   if g["total"] != r["total"] or g["picked"] != len(r["pick"]) or g["ring"] != (r["mark"] == "ring") or g["strike"] != (r["mark"] == "strike")]
+                   if g["total"] != r["total"] or g["picked"] != len(r["pick"]) or g["strike"] != (r["mark"] == "strike")
+                   or g["ring"] != {"ring": 1, "rings": len(r["pick"]), "strike": 0}[r["mark"]]]
             ck("② ทุกแถว จำนวนลูก ลูกที่วง และแบบเครื่องหมาย ตรงข้อมูล", not bad, " | ".join(bad))
             stray = [t for t in pg.evaluate(VISIBLE_TEXT) if t not in allowed_for(L) and not GENERATED.match(t)]
             ck("① ทุกข้อความบนหน้ามาจากข้อมูลบทหรือป้ายปุ่มของเว็บ", not stray, str(stray[:6]))
+            ck("ประโยคตัวอย่างพับไว้ตอนเปิด", not pg.is_visible("#examples"))
+            pg.click(".examples summary")
+            ck("กางแล้วเห็นประโยคครบทุกคำ ตามลำดับ", pg.eval_on_selector_all("#examples li", "els => els.map(e => e.textContent)") == [r["example"] for r in L["rows"]])
+            stray = [t for t in pg.evaluate(VISIBLE_TEXT) if t not in allowed_for(L) and not GENERATED.match(t)]
+            ck("① กางประโยคแล้วยังไม่มีข้อความที่ไม่มีที่มา", not stray, str(stray[:6]))
             pg.click("#prev"); ck("③ ก่อนหน้า ถอยหนึ่งแถว", sum(r["on"] for r in pg.evaluate(ROWS)) == n - 1)
             pg.click("#dots .dot >> nth=0"); ck("③ กดจุดแรก เหลือแถวแรกแถวเดียว", sum(r["on"] for r in pg.evaluate(ROWS)) == 1)
             pg.keyboard.press("ArrowRight"); ck("③ ปุ่มลูกศรขวา ไปแถวถัดไป", sum(r["on"] for r in pg.evaluate(ROWS)) == 2)

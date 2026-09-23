@@ -15,16 +15,19 @@ export function problems(L) {
   for (const k of ["topic", "title"]) if (!str(L[k])) out.push(`ไม่มี ${k}`);
   if (!L.source || !str(L.source.teacher) || !/^https:\/\//.test(L.source.url || "")) out.push("ต้นทางต้องมีชื่อครูและลิงก์ https");
   if (L.scene !== "rows") out.push(`ไม่รู้จักฉาก ${L.scene}`);
+  if (!["apple", "person"].includes(L.object)) out.push(`ไม่รู้จักของในฉาก ${L.object}`);
   if (!Array.isArray(L.rows) || !L.rows.length) out.push("ไม่มีแถว");
   for (const [i, r] of (L.rows || []).entries()) {
     const at = `แถว ${i + 1} ${r.word}`;
     if (!str(r.word) || !str(r.th)) out.push(`${at}: ต้องมีคำกับคำไทย`);
     if (!Number.isInteger(r.total) || r.total < 1 || r.total > 8) out.push(`${at}: จำนวนของ 1 ถึง 8`);
     if (!Array.isArray(r.pick) || r.pick.some((k, j) => !Number.isInteger(k) || k < 0 || k >= r.total || (j && k <= r.pick[j - 1]))) out.push(`${at}: ลูกที่วงต้องเรียงและอยู่ในแถว`);
-    if (!["ring", "strike"].includes(r.mark)) out.push(`${at}: เครื่องหมายต้องเป็น ring หรือ strike`);
+    if (!["ring", "rings", "strike"].includes(r.mark)) out.push(`${at}: เครื่องหมายต้องเป็น ring rings หรือ strike`);
     if (r.mark === "strike" && r.pick.length) out.push(`${at}: ขีดทั้งแถวต้องไม่มีลูกที่วง`);
-    if (r.mark === "ring" && !r.pick.length) out.push(`${at}: วงต้องมีอย่างน้อยหนึ่งลูก`);
-    if (r.count !== `${r.pick.length} จาก ${r.total}`) out.push(`${at}: ตัวนับ "${r.count}" ไม่ตรงกับภาพ (${r.pick.length} จาก ${r.total})`);
+    if (r.mark !== "strike" && !r.pick.length) out.push(`${at}: วงต้องมีอย่างน้อยหนึ่งตัว`);
+    /* ตัวนับไม่ใส่ได้ (Anybody ความหมายไม่ใช่จำนวน) แต่ถ้าใส่ต้องตรงกับภาพ */
+    if (r.count !== undefined && r.count !== `${r.pick.length} จาก ${r.total}`) out.push(`${at}: ตัวนับ "${r.count}" ไม่ตรงกับภาพ (${r.pick.length} จาก ${r.total})`);
+    if (r.count === undefined && r.mark !== "rings") out.push(`${at}: ไม่มีตัวนับ (ไม่ใส่ได้เฉพาะแถวที่วงทีละตัว)`);
     if (!str(r.example) || !r.example.toLowerCase().includes(r.word.toLowerCase())) out.push(`${at}: ประโยคตัวอย่างต้องมีคำ ${r.word}`);
     const extra = Object.keys(r).filter((k) => !["word", "th", "total", "pick", "mark", "count", "example"].includes(k));
     if (extra.length) out.push(`${at}: ช่องที่ไม่มีในกติกา ${extra.join(",")} (เพิ่มเนื้อหาได้แค่ count กับ example)`);

@@ -1,9 +1,17 @@
-// หน้าบทเรียน: อ่าน ?id= หาบท วาดฉาก ต่อตัวเล่น ประโยคตัวอย่างของแถวปัจจุบัน เครดิต และรายการที่ต่างจากคลิป
+// หน้าบทเรียน: อ่าน ?id= หาบท วาดฉาก ต่อตัวเล่น ประโยคตัวอย่างของแถวปัจจุบัน เครดิต และประโยคตัวอย่างทุกคำแบบพับเก็บได้
 import { findLesson } from "./lessons.js";
 import { drawRows } from "./scene-rows.js";
 import { createPlayer } from "./player.js";
 
 const $ = (s) => document.querySelector(s);
+/** ประโยคตัวอย่าง คำของแถวเป็นตัวเข้ม ที่เหลือเป็นข้อความธรรมดา (ไม่ใช้ innerHTML) */
+function sentence({ word, example }) {
+  const f = document.createDocumentFragment(), i = example.toLowerCase().indexOf(word.toLowerCase());
+  if (i < 0) { f.append(example); return f; }
+  const b = document.createElement("b"); b.textContent = example.slice(i, i + word.length);
+  f.append(example.slice(0, i), b, example.slice(i + word.length));
+  return f;
+}
 const id = new URLSearchParams(location.search).get("id");
 const L = findLesson(id);
 if (!L) {
@@ -26,17 +34,13 @@ if (!L) {
       say.replaceChildren();
       if (n < 0) { say.hidden = true; return; }
       say.hidden = false;
-      const { word, example } = L.rows[n];
-      const i = example.toLowerCase().indexOf(word.toLowerCase());
-      if (i < 0) say.append(example);
-      else { const b = document.createElement("b"); b.textContent = example.slice(i, i + word.length); say.append(example.slice(0, i), b, example.slice(i + word.length)); }
+      say.append(sentence(L.rows[n]));
     },
   });
-  const ul = $("#changes");
-  for (const c of L.changes) {
+  const ul = $("#examples");
+  for (const r of L.rows) {
     const li = document.createElement("li");
-    const b = document.createElement("b"); b.textContent = c.what;
-    li.append(b, `  ในคลิป ${c.clip}  ที่นี่ ${c.ours}`);
+    li.append(sentence(r));
     ul.append(li);
   }
 }
