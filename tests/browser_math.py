@@ -6,6 +6,7 @@
 #      ORIGIN=https://patcharasitp.github.io tests/browser_math.py   (เว็บจริง /learnkit/)
 #      --selftest  ตัวตรวจ ① ③ ⑤ ต้องจับของผิดที่ใส่เข้าไปเองได้
 import sys, os, re, traceback
+sys.dont_write_bytecode = True  # import browser_site ไม่ทิ้ง __pycache__ ในรีโป
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(__file__))
 from browser_site import serve, VISIBLE_TEXT  # ใช้เซิร์ฟเวอร์และตัวอ่านข้อความบนจอชุดเดียวกับเทสทั้งเว็บ
