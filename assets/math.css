@@ -1,0 +1,46 @@
+/* หมวดคณิต LearnKit (19/12/2026) ใช้ตัวแปรสีของสมุดจดใน learnkit.css ธีมมืดตามไปเอง
+   โจทย์ = หมึกเข้ม , เฉลย = ปากกาฟ้าเปิดเมื่อกด , รูปจากต้นฉบับพื้นขาวในกรอบกระดาษ (ธีมมืดยังอ่านได้) */
+.math-page .intro{padding-block:18px 4px}
+.math-page .intro .topic{margin:0}
+.math-page .intro h1{font-size:clamp(30px,5.6vw,44px)}
+.toc{margin-top:18px}
+.toc ol{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+.toc li{display:flex; align-items:baseline; gap:2px; background:var(--sheet); border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:15px}
+.toc a{color:var(--ink); text-decoration:none}
+.toc a:hover{color:var(--pen)}
+.g-count{color:var(--faint); font-size:14px; font-family:var(--body)}
+.m-group{margin-top:34px; scroll-margin-top:12px}
+.m-group h2{font-size:25px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.g-no{display:inline-grid; place-items:center; min-width:34px; height:34px; border-radius:50%; background:var(--pen-soft); color:var(--pen); font-size:19px; align-self:center}
+.qs{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:16px}
+.q{background:var(--sheet); border:1px solid var(--line); border-radius:10px; padding:14px 18px 14px; box-shadow:0 1px 0 var(--line), 0 6px 18px rgba(30,50,90,.06); min-width:0; scroll-margin-top:12px}
+.q-no{margin:0 0 4px; font:400 18px/1.3 var(--hand); color:var(--pen)}
+.q-body{min-width:0}
+.line{margin:0 0 6px}
+.line.in{padding-left:1.6em}
+.m{display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; padding-block:2px}
+.m math{font-size:1.08em}
+.m-raw{font-family:ui-monospace,Consolas,monospace; font-size:15px}
+.fig{margin:8px 0 12px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px; width:fit-content; max-width:100%}
+.fig img{display:block; max-width:100%; height:auto; max-height:300px; width:auto}
+.code{margin:6px 0 12px; padding:12px 14px; background:var(--paper); border:1px solid var(--line); border-radius:8px; overflow-x:auto;
+  font:400 14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace; color:var(--ink); tab-size:4}
+.code.out{background:#111; color:#eee; border-color:#111}
+/* ตัวเลือก: ปกติ 2 คอลัมน์ (ก ข / ค ง ไม่มีข้อค้างแถว) , ตัวเลือกสั้นทุกตัว = 4 คอลัมน์ , มือถือ 1 คอลัมน์ ตัวเลือกสั้น 2 คอลัมน์ */
+.choices{list-style:none; margin:8px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 20px}
+.choices.short{grid-template-columns:repeat(4, minmax(0,1fr))}
+.choices li{display:flex; gap:8px; align-items:baseline; min-width:0}
+.c-l{flex:none; color:var(--mute); font-weight:600; min-width:1.6em}
+.c-t{white-space:pre-line; min-width:0}
+.q-foot{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:12px; padding-top:10px; border-top:1px dashed var(--line)}
+.reveal{min-height:40px; padding:6px 16px; font-size:15px}
+.reveal[aria-expanded="true"]{border-color:var(--pen); color:var(--pen)}
+.answer{margin:0; color:var(--pen); font-size:17px; white-space:pre-line}
+.answer b{font-weight:600}
+@media (max-width:560px){
+  .q{padding:12px 12px}
+  .line.in{padding-left:1em}
+  .choices{grid-template-columns:minmax(0,1fr)}
+  .choices.short{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .m-group h2{font-size:22px}
+}

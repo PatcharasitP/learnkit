@@ -120,3 +120,10 @@ h1,h2{font-family:var(--hand); font-weight:400; line-height:1.35; margin:0}
 .sites a span+b{margin-left:-.28em}   /* ชื่อติดกัน FileKit (พี่ปอนด์ 23/09/2026) ตัวบางกับตัวหนายังแยกน้ำหนัก */
 
 @media (max-width:640px){ .sites a{padding-inline:12px} }
+
+/* การ์ดหมวดคณิตบนหน้ารวม (19/12/2026) */
+.exam-thumb{display:block; font:400 30px/1.5 var(--hand); color:var(--pen); letter-spacing:.06em; padding-block:8px 12px}
+.exam-card{display:flex; flex-direction:column; gap:6px; background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:14px 16px 16px;
+  color:var(--ink); text-decoration:none; box-shadow:0 1px 0 var(--line), 0 6px 18px rgba(30,50,90,.07); transform:rotate(-1deg); transition:transform .2s}
+.exam-card:hover,.exam-card:focus-visible{transform:rotate(0) translateY(-2px)}
+.exam-thumb{border-bottom:1px dashed var(--line); margin-bottom:6px}
